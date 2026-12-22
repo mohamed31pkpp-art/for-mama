@@ -85,25 +85,29 @@
   h2{font-size:clamp(36px,9vw,50px);color:var(--red)}
   .hint{font-size:clamp(23px,6vw,28px);margin-top:14px}
 
-  /* الوردات */
-  .roses{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+  /* الوردات: كل وردة الكلام بيفتح تحتها على طول */
+  .roses{display:flex;flex-direction:column;gap:18px;margin:32px auto 0;max-width:580px}
   .rose-btn{
-    min-height:170px;padding:20px 10px;
+    width:100%;min-height:150px;padding:22px 20px;
     border:4px solid var(--line);border-radius:28px;background:var(--soft);
-    color:var(--ink);font-size:26px;font-weight:900;line-height:1.5;
+    color:var(--ink);font-size:28px;font-weight:900;line-height:1.5;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   }
-  .rose-btn svg{width:74px;height:74px;color:var(--red)}
+  .rose-btn svg{width:74px;height:74px;color:var(--red);pointer-events:none}
+  .rose-btn .rose-name{pointer-events:none}
+  .rose-btn .rose-tap{font-size:22px;font-weight:800;pointer-events:none}
+  .rose-btn .rose-text{
+    display:none;width:100%;margin-top:14px;padding:22px 18px;
+    border:4px solid var(--red);border-radius:22px;background:var(--card);color:var(--ink);
+    font-size:clamp(26px,7vw,33px);font-weight:900;line-height:1.85;pointer-events:none;
+  }
   .rose-btn.opened{background:var(--red);color:#fff}
   @media (prefers-color-scheme: dark){ .rose-btn.opened{color:#140005} }
   .rose-btn.opened svg{color:#fff}
   @media (prefers-color-scheme: dark){ .rose-btn.opened svg{color:#140005} }
-  .message-box{
-    margin-top:28px;padding:30px 24px;min-height:150px;
-    border:4px solid var(--red);border-radius:28px;background:var(--card);
-    font-size:clamp(26px,7vw,34px);font-weight:900;line-height:1.8;
-    display:flex;align-items:center;justify-content:center;
-  }
+  .rose-btn.opened .rose-text{display:block}
+  .rose-btn.opened .rose-tap{display:none}
 
   /* مقياس الحب */
   .meter{
@@ -178,24 +182,31 @@
       <h2>دوسي على كل وردة</h2>
       <p class="hint">كل وردة مخبية كلمة من قلبي ليكي</p>
       <div class="roses" id="roses">
-        <button class="rose-btn" type="button" data-msg="دعواتك ليا هي سر قوتي، وكل خير أنا فيه سببه دعاكي يا ماما.">
+        <button class="rose-btn" type="button" aria-expanded="false">
           <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="26" r="19"/><circle cx="73" cy="43" r="19"/><circle cx="64" cy="70" r="19"/><circle cx="36" cy="70" r="19"/><circle cx="27" cy="43" r="19"/></g><circle cx="50" cy="50" r="13" fill="#ffffff" stroke="#160005" stroke-width="3"/></svg>
-          وردة ١
+          <span class="rose-name">وردة ١</span>
+          <span class="rose-tap">دوسي عليها عشان تفتح</span>
+          <span class="rose-text">دعواتك ليا هي سر قوتي، وكل خير أنا فيه سببه دعاكي يا ماما.</span>
         </button>
-        <button class="rose-btn" type="button" data-msg="حضنك هو الأمان كله، ومهما كبرت هفضل محتاج حضنك يا ماما.">
+        <button class="rose-btn" type="button" aria-expanded="false">
           <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="26" r="19"/><circle cx="73" cy="43" r="19"/><circle cx="64" cy="70" r="19"/><circle cx="36" cy="70" r="19"/><circle cx="27" cy="43" r="19"/></g><circle cx="50" cy="50" r="13" fill="#ffffff" stroke="#160005" stroke-width="3"/></svg>
-          وردة ٢
+          <span class="rose-name">وردة ٢</span>
+          <span class="rose-tap">دوسي عليها عشان تفتح</span>
+          <span class="rose-text">حضنك هو الأمان كله، ومهما كبرت هفضل محتاج حضنك يا ماما.</span>
         </button>
-        <button class="rose-btn" type="button" data-msg="تعبك عشاني عمري ما هنساه، وربنا يقدرني وأردلك ولو جزء صغير منه.">
+        <button class="rose-btn" type="button" aria-expanded="false">
           <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="26" r="19"/><circle cx="73" cy="43" r="19"/><circle cx="64" cy="70" r="19"/><circle cx="36" cy="70" r="19"/><circle cx="27" cy="43" r="19"/></g><circle cx="50" cy="50" r="13" fill="#ffffff" stroke="#160005" stroke-width="3"/></svg>
-          وردة ٣
+          <span class="rose-name">وردة ٣</span>
+          <span class="rose-tap">دوسي عليها عشان تفتح</span>
+          <span class="rose-text">تعبك عشاني عمري ما هنساه، وربنا يقدرني وأردلك ولو جزء صغير منه.</span>
         </button>
-        <button class="rose-btn" type="button" data-msg="ضحكتك بتفرح قلبي، وربنا يديمها عليكي وما يحرمني منها أبدًا.">
+        <button class="rose-btn" type="button" aria-expanded="false">
           <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="26" r="19"/><circle cx="73" cy="43" r="19"/><circle cx="64" cy="70" r="19"/><circle cx="36" cy="70" r="19"/><circle cx="27" cy="43" r="19"/></g><circle cx="50" cy="50" r="13" fill="#ffffff" stroke="#160005" stroke-width="3"/></svg>
-          وردة ٤
+          <span class="rose-name">وردة ٤</span>
+          <span class="rose-tap">دوسي عليها عشان تفتح</span>
+          <span class="rose-text">ضحكتك بتفرح قلبي، وربنا يديمها عليكي وما يحرمني منها أبدًا.</span>
         </button>
       </div>
-      <div class="message-box" id="roseMsg" aria-live="polite">دوسي على أي وردة فوق</div>
     </section>
 
     <section>
@@ -260,17 +271,27 @@
     burstHearts(26);
   });
 
-  // الوردات
-  var roseMsg = document.getElementById('roseMsg');
+  // الوردات: الكلام بيفتح تحت الوردة نفسها اللي اتداس عليها
   var roses = document.querySelectorAll('.rose-btn');
-  roses.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      roses.forEach(function(b){ b.classList.remove('opened'); });
-      btn.classList.add('opened');
-      roseMsg.textContent = btn.getAttribute('data-msg');
-      burstHearts(8);
-    });
-  });
+  for(var r=0;r<roses.length;r++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var wasOpen = btn.classList.contains('opened');
+        for(var i=0;i<roses.length;i++){
+          roses[i].classList.remove('opened');
+          roses[i].setAttribute('aria-expanded','false');
+        }
+        if(!wasOpen){
+          btn.classList.add('opened');
+          btn.setAttribute('aria-expanded','true');
+          burstHearts(8);
+          setTimeout(function(){
+            btn.scrollIntoView({behavior:'smooth', block:'center'});
+          }, 60);
+        }
+      });
+    })(roses[r]);
+  }
 
   // مقياس الحب
   var meterDone = false;
